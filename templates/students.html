@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Students</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+
+            background:
+            radial-gradient(circle at top,
+            #102a5c,
+            #020611);
+
+            min-height:100vh;
+
+            color:white;
+
+            padding:40px;
+        }
+
+        h1{
+
+            text-align:center;
+
+            margin-bottom:10px;
+
+            text-shadow:0 0 15px #2196f3;
+        }
+
+        .welcome{
+
+            text-align:center;
+
+            color:#7fd3ff;
+
+            margin-bottom:40px;
+        }
+
+        .form-container{
+
+            background:rgba(255,255,255,0.05);
+
+            padding:25px;
+
+            border-radius:20px;
+
+            margin-bottom:40px;
+
+            box-shadow:0 0 20px rgba(0,102,255,0.3);
+        }
+
+        input{
+
+            width:100%;
+
+            padding:15px;
+
+            margin-bottom:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:rgba(255,255,255,0.08);
+
+            color:white;
+
+            font-size:15px;
+        }
+
+        input::placeholder{
+
+            color:#c7dfff;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:linear-gradient(
+                90deg,
+                #0066ff,
+                #00c6ff
+            );
+
+            color:white;
+
+            font-size:18px;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            transform:scale(1.02);
+
+            box-shadow:
+            0 0 20px #00c6ff,
+            0 0 40px #0066ff;
+        }
+
+        .student-grid{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit, minmax(300px, 1fr));
+
+            gap:20px;
+        }
+
+        .card{
+
+            background:rgba(255,255,255,0.05);
+
+            padding:25px;
+
+            border-radius:20px;
+
+            backdrop-filter:blur(10px);
+
+            box-shadow:0 0 20px rgba(0,102,255,0.25);
+
+            transition:0.3s;
+        }
+
+        .card:hover{
+
+            transform:translateY(-5px);
+
+            box-shadow:
+            0 0 25px #2196f3;
+        }
+
+        .student-name{
+
+            color:#7fd3ff;
+
+            margin-bottom:15px;
+
+            font-size:24px;
+        }
+
+        .info{
+
+            margin-bottom:10px;
+
+            color:#d8eaff;
+        }
+
+        .delete-btn{
+
+            display:inline-block;
+
+            margin-top:15px;
+
+            padding:10px 18px;
+
+            border-radius:10px;
+
+            background:#ff4b5c;
+
+            color:white;
+
+            text-decoration:none;
+
+            transition:0.3s;
+        }
+
+        .delete-btn:hover{
+
+            box-shadow:0 0 15px #ff4b5c;
+        }
+
+        .bottom-links{
+
+            text-align:center;
+
+            margin-top:40px;
+        }
+
+        .bottom-links a{
+
+            color:#6ec1ff;
+
+            text-decoration:none;
+
+            margin:0 15px;
+
+            font-size:18px;
+        }
+
+        .bottom-links a:hover{
+
+            text-shadow:0 0 10px #2196f3;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>BSECE 1C Student Dashboard</h1>
+
+    <p class="welcome">
+        Welcome {{ current_user.email }}
+    </p>
+
+    {% if current_user.role == 'admin' %}
+
+    <div class="form-container">
+
+        <form method="POST" action="/add-student">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Student Name"
+                   required>
+
+            <input type="text"
+                   name="course"
+                   placeholder="Course"
+                   required>
+
+            <input type="text"
+                   name="program"
+                   placeholder="Program"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Student Email"
+                   required>
+
+            <button type="submit">
+                Add Student
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+    <div class="student-grid">
+
+        {% for student in students %}
+
+        <div class="card">
+
+            <h2 class="student-name">
+                {{ student.full_name }}
+            </h2>
+
+            <p class="info">
+                <strong>Course:</strong>
+                {{ student.course }}
+            </p>
+
+            <p class="info">
+                <strong>Program:</strong>
+                {{ student.program }}
+            </p>
+
+            <p class="info">
+                <strong>Email:</strong>
+                {{ student.email }}
+            </p>
+
+            {% if current_user.role == 'admin' %}
+
+            <a class="delete-btn"
+               href="/delete-student/{{ student.id }}">
+
+                Delete Student
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="bottom-links">
+
+        <a href="/profile">
+            Profile
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</body>
+
+</html>

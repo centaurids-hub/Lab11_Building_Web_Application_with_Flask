@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Profile</title>
+
+    <style>
+
+        body{
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            height:100vh;
+
+            background:
+            radial-gradient(circle at top,
+            #102a5c,
+            #020611);
+
+            font-family:Arial;
+
+            color:white;
+        }
+
+        .profile-box{
+
+            width:450px;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            background:rgba(255,255,255,0.05);
+
+            backdrop-filter:blur(10px);
+
+            box-shadow:0 0 30px #0066ff;
+
+            text-align:center;
+        }
+
+        img{
+
+            width:180px;
+
+            height:180px;
+
+            border-radius:50%;
+
+            object-fit:cover;
+
+            margin-bottom:20px;
+
+            border:3px solid #2196f3;
+
+            box-shadow:0 0 20px #2196f3;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:15px;
+
+            margin-bottom:20px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:rgba(255,255,255,0.08);
+
+            color:white;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:linear-gradient(
+                90deg,
+                #0066ff,
+                #00c6ff
+            );
+
+            color:white;
+
+            font-size:18px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="profile-box">
+
+        <h1>My Profile</h1>
+
+        <br>
+
+        {% if current_user.image_file %}
+
+        <img src="{{ url_for(
+            'static',
+            filename='uploads/' + current_user.image_file
+        ) }}">
+
+        {% endif %}
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <input type="text"
+                   name="display_name"
+                   placeholder="Display Name">
+
+            <input type="file"
+                   name="image">
+
+            <button type="submit">
+                Update Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
